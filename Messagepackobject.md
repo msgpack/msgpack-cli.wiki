@@ -9,7 +9,7 @@
 * From CLI primitive type to `MessagePackObject` is always safe, so conversion is done with implicit conversion. (Note that native int (`void*` in C#), pointers are not supported. And also, note that `IntPtr`, `UIntPtr`, `Decimal` are not CLI primitive.)
 * From `MessagePackObject` is not always safe, so conversion is done with explicit conversion.
 * `System.String` is same as CLI primitives. Note that MessagePack APIs uses UTF-8 encoding (without BOM) as default.
-* From a collection of `MessagePackObject` (`IList<T>`), map (dictionary) of `MessagePackObject` (`MessagePackDictionary), or bytes array to single `MessagePackObject` is actually always safe, but there is an immutability related issue (see following "Immutability" section). So, it is done with explicit conversion. Note that constructor is better because it takes boolean parameter which hints collection immutability.
+* From a collection of `MessagePackObject` (`IList<T>`), map (dictionary) of `MessagePackObject` (`MessagePackDictionary`), or bytes array to single `MessagePackObject` is actually always safe, but there is an immutability related issue (see following "Immutability" section). So, it is done with explicit conversion. Note that constructor is better because it takes boolean parameter which hints collection immutability.
 
 * There are constructors which take acceptable CLI objects. They correspond to implicit operators. (However, collection taking ones have extra immutable hints.)
 * There are `AsXxx()` methods which correspond to explicit operators.

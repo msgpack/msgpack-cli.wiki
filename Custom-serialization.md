@@ -1,4 +1,3 @@
-
 MessagePack for CLI built-in serialization mechanism can support most cases, but there are edge case which it does not support. For example:
 * The type defines own binary representation.
 * The requirement for serialization/deserialization speed is critical (note that default implementation generates straitforward code -- it has good performance).
@@ -26,8 +25,119 @@ To use custom serializer, you must do following:
 2. Implement custom serializer. The serializer must derived from `MessagePackSerializer<T>`, and implements its abstract methods.
     * `PackToCore` method. It is similar to `IPackable.PackTo` method. Implement packing logic from the instance to the stream via `Packer` object.
     * `UnpackFromCore` method. It is similar to `IUnpackable.UnpackFrom` method. Implement unpacking logic which pulls data from the stream via `Unpacker` object and deserialize to newly created instance.
-    * Optinal `UnpackToCore` method. If `T` is collection and it has public default constructor, this method implements item feeding style deserialization. Specifically, if the hosted type has `T` type member which is read only and initialized in its constructor, the serializer will use `UnpackTo` to deserialize elements for the read only collection member.
+    * Optional `UnpackToCore` method. If `T` is collection and it has public default constructor, this method implements item feeding style deserialization. Specifically, if the hosted type has `T` type member which is read only and initialized in its constructor, the serializer will use `UnpackTo` to deserialize elements for the read only collection member.
 3. Create custom serializer using dedicated serialization context.
 4. Register serializer instance to `SerialzationRepository` via `SerializationContext.Serializers` property.
 
 If you use `MessagePackSerializer.Create` to get built-in serializer, you must pass dedicated serialization context so that the generated serializers use registered custom serializers. Also, you must pass dedicated serialization context to use custom serializers in MessagePack RPC APIs.
+
+### Example
+
+So, a sample custom DateTimeOffset serializer implementation is following:
+
+_[C#]_
+```c#
+public class CustomDateTimeOffsetSerializer : MessagePackSerializer<DateTimeOffset>
+{
+    public CustomDateTimeOffsetSerializer()
+        : this( SerializationContext.Default ) { }
+
+    public CustomDateTimeOffsetSerializer( SerializationContext context )
+    {
+        // If the target objects has complex (non-primitive) objects,
+        // you can get serializers which can handle complex type fields.
+        // And then, you can cache them to instance fields of this custom serializer.
+    }
+
+    protected override void PackToCore( Packer packer, DateTimeOffset value )
+    {
+        // First, pack array length (or map length)
+        packer.PackArrayHeader( 2 );
+
+        // If you choice array encoding, just pack fields in order.
+        packer.Pack( value.Ticks );
+        packer.Pack( ( short )value.Offset.TotalMinutes );
+    }
+
+    protected override DateTimeOffset UnpackFromCore( Unpacker unpacker )
+    {
+        // unpacker should be located in the underlying stream.
+        // It should not be the head of the stream.
+        Contract.Assume( unpacker.IsArrayHeader || unpacker.IsMapHeader );
+
+        // TIPS: You might not be able to determine that the incoming stream contains
+        //       array encoded msgpack stream or map encoded msgpack stream.
+        //       So, you should implement both unpacking logic.
+        if ( unpacker.IsArrayHeader )
+        {
+            // Note exception handling is omitted...
+            // Fetch next field.
+            if ( !unpacker.Read() )
+            {
+                throw new SerializationException();
+            }
+
+            // Data is MessagePackObject, so you can cast it to primitive value.
+            var ticks = ( long )unpacker.Data.Value;
+
+            // As of 0.3, you can use ReadXxx(out T) method.
+            short offset;
+            if ( !unpacker.ReadInt16( out offset ) )
+            {
+                throw new SerializationException();
+            }
+
+            return new DateTimeOffset( ticks, TimeSpan.FromMinutes( offset ) );
+        }
+        else // Map encoded
+        {
+            // You should not assume that keys are ordered as you expect.
+            string key;
+            long ticks = 0;
+            short offset = 0;
+            bool ticksFound = false;
+            bool offsetFound = false;
+            while ( unpacker.ReadString( out key ) )
+            {
+                // Assume key is property name...
+                switch ( key )
+                {
+                    case "Ticks":
+                    {
+                        if ( !unpacker.ReadInt64( out ticks ) )
+                        {
+                            throw new SerializationException();
+                        }
+
+                        ticksFound = true;
+                        break;
+                    }
+                    case "Offset":
+                    {
+                        if ( !unpacker.ReadInt16( out offset ) )
+                        {
+                            throw new SerializationException();
+                        }
+
+                        offsetFound = true;
+                        break;
+                    }
+                    default:
+                    {
+                        // Unknown key.
+                        throw new SerializationException();
+                    }
+                }
+            }
+
+            if ( !ticksFound || !offsetFound )
+            {
+                // Incompleted stream
+                throw new SerializationException();
+            }
+
+            return new DateTimeOffset( ticks, TimeSpan.FromMinutes( offset ) );
+        }
+    }
+}
+```

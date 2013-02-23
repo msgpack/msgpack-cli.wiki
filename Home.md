@@ -8,6 +8,7 @@ Currently supported runtime is only Full CLR(v4.0 or above, including client pro
     * [[MessagePackObject]] - `MessagePackObject` supports _MessagePack dynamic typing nature_ in strongly typed CLI style.
     * [[Serialization Attributes]] - Describes custom attributes which control serialization for improve interoperability.
     * [[Serialization Requirements]] - Describes requirements of serialization for your own types.
+    * [[Conderations About Strings]] - Describes about string handling in MsgPack-CLI.
 
 * Advanced:
     * [[Interoperability Considerations]] - Desribes some considerations for iteroperability.

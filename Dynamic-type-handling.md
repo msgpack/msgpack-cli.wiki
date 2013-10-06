@@ -39,4 +39,4 @@ else if ( dict.TryGetValue( "results", out theValue ) )
 
 ## See Also
 
-* "MessagePackObject type":https://cli.msgpack.org/apidoc/html/T_MsgPack_MessagePackObject.html
+* "MessagePackObject type":http://cli.msgpack.org/doc/html/T_MsgPack_MessagePackObject.htm

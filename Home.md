@@ -9,10 +9,15 @@ Currently supported runtime is only Full CLR(v4.0 or above, including client pro
     * [[Serialization Attributes]] - Describes custom attributes which control serialization for improve interoperability.
     * [[Serialization Requirements]] - Describes requirements of serialization for your own types.
     * [[Conderations About Strings]] - Describes about string handling in MsgPack-CLI.
+    * [[Default Collections]] - Describes abount well known abstract collections in MsgPack-CLI.
+    * [[Dynamic Type Handling]] - Describes how to handle dynamic types in MsgPack-CLI.
+
+* Spec:
+    * [[New Message Pack Spec]] - Describes about new MessagePack specifications including `str` types and `ext` types.
 
 * Advanced:
-    * [[Interoperability Considerations]] - Desribes some considerations for iteroperability.
-    * [[Built-in Serializer Specifications]] - Desribes some considerations for iteroperability.
+    * [[Interoperability Considerations]] - Describes some considerations for iteroperability.
+    * [[Built-in Serializer Specifications]] - Describes some considerations for iteroperability.
     * [[Manual Packings]] - Describes manual packings for advanced scenario.
     * [[Serializer Lifetimes]] - Describes serializer life times and how to share serializers.
     * [[Custom Serialization]] - Describe how to create custom serializer to support own serialization logic.

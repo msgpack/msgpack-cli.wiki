@@ -1,5 +1,3 @@
-# Dynamic Type Handling
-
 _NOTE: This article does NOT describe about dynamic primitive (a.k.a. `System.Dynamic.DynamicObject`)_
 
 ## Motivation

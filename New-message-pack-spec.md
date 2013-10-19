@@ -1,5 +1,3 @@
-#New Message Pack Spec
-
 * In v0.3.2, MsgPack-CLI support unpacking new types.
 ** `str8` will be deserialized as 'raw bytes'.
 ** `bin8`, `bin16`, `bin32` will be deserialized as byte array. It will not be deserialized as string.

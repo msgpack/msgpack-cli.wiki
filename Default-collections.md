@@ -1,7 +1,3 @@
-# Default Abstract Collections
-
-## What is it?
-
 As of 0.4, MessagePack for CLI supports 'Default Abstract Collections'. It means that if you use well known abstract collections, MessagePack for CLI built-in (and auto generated) serializers recognize them, handle them correctly. This means you can write following class declaration now:
 ```c#
 public class Foo

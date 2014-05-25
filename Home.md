@@ -17,6 +17,7 @@ Currently supported runtime is only Full CLR(v4.0 or above, including client pro
     * [[New Message Pack Spec]] - Describes about new MessagePack specifications including `str` types and `ext` types.
 
 * Advanced:
+    * [[Serialization Options]] - Describes about various serialization options including enum serialization, object serialization, and protocol options.
     * [[Interoperability Considerations]] - Describes some considerations for iteroperability.
     * [[Built-in Serializer Specifications]] - Describes some considerations for iteroperability.
     * [[Manual Packings]] - Describes manual packings for advanced scenario.

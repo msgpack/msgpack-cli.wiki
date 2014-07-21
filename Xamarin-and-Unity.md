@@ -54,6 +54,12 @@ public class SerializerGenerator
 
 As you imagine, you can embed above code in MSBuild pipeline or custom build action to automate serializer code generation.
 
+### Using Generated Serializers
+
+You must setup serialization context to use generated serializers as following:
+
+1. (Optional) Create custom `SerializationContext` and store it as you like.
+1. Register serializer instances with `SerializationContext.RegisterSerializer` repeatedly. Target serialization context is custom context created above or default context via `SerializationContext.Default`. Note that you must register all serializers for object tree except some primitives or FCL(BCL) types.
 
 ## How to Use in Unity
 

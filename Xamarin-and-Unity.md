@@ -20,6 +20,9 @@ MessagePack for CLI can use in form of a NuGet package.
 
 ### Generate serializers in advance
 
+*Note* As of 0.5.1, you can use reflection based serializers, so you does not have to do following instruction to work with MessagePack for CLI. But it is recommended to generate serializers in advance because reflection based serializers are not so fast.
+*Note* You must use generated serializers when you serialize value types (including enums) in Unity3D. 
+
 1. Separate serializer generation project from application project. This project is normal desktop project and refers application library project which contains serialization targets. For example, you can use NUnit testing project.
 1. Get NuGet package and install latest MessagePack for CLI package to the project.
 1. Invoke `SerializerGenerator` API in the project.
@@ -61,22 +64,21 @@ You must setup serialization context to use generated serializers as following:
 1. (Optional) Create custom `SerializationContext` and store it as you like.
 1. Register serializer instances with `SerializationContext.RegisterSerializer` repeatedly. Target serialization context is custom context created above or default context via `SerializationContext.Default`. Note that you must register all serializers for object tree except some primitives or FCL(BCL) types.
 
-## How to Use in Unity
+## How to Use in Unity3D using DLL
 
-You can import MessagePack for CLI source code to the assets as follows.
+1. Download latest NuGet package.
+1. Unzip *.nupkg file and goto bin/unity3d and find MsgPack.dll file.
+1. Import the MsgPack.dll to your asset library.
+
+## How to Use in Unity3D using Source
+
+If you don't like DLL style asset, you can import MessagePack for CLI source code to the assets as follows.
 
 ### Preparation
 
 1. If you have not been have Unity project, create it.
 1. Remember the root directory of the Assets directory.
-1. Check out MessagePack for CLI source code tree as you like.
-1. Build `mpu.exe` as follows (of cource, you can build with Visual Studio or MonoDevelop):
-```powershell
-%WinDir%\Microsoft.NET\Framework\v3.5\MSBuild.exe .\src\mpu\mpu.csproj /p:Configuration=Release
-```
-```shell
-xbuild .\src\mpu\mpu.csproj -p:Configuration=Release
-```
+1. Get zip file from github releases page and expand it.
 
 ### Import Core Library 
 
@@ -104,14 +106,15 @@ mpu.exe -s -a -n MyProduct.MsgPackSerializers -o /path-to-asset-root/MsgPackSeri
 mpu.exe -s -n MyProduct.MsgPackSerializers -o /path-to-asset-root/MsgPackSerializers /path/to/sources/Some1.cs /path/to/sources/Some2.cs ...
 ```
 
+*When you import MsgPack as source code style instead of dll (assembly) style, you also specify `--internal` option for the `mpu.exe`.*
+
 ## Limitations of Xamarin
 
 * Some generics (such as `IEnumerable<int>`) causes `ExecutionEngineException`. It is limitations of Mono (for iOS), so please wait for Mono update.
-* Runtime (on-the-fly) generation are not supported even if Android project.
 * You have to pre-generate serializers with `SerializerGenerator` API (or you can do via `mpu.exe` command line tool too).
 
 ## Limitations of Unity
 
 * Some generics (such as `IEnumerable<int>`) causes `ExecutionEngineException`. It is limitations of Unity (for iOS), so please wait for Unity runtime update.
-* Runtime (on-the-fly) generation are not supported even if Android project.
+* Runtime (on-the-fly) generation are not supported on value types.
 * You have to pre-generate serializers with `SerializerGenerator` API (or you can do via `mpu.exe` command line tool too).

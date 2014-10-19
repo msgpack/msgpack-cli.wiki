@@ -13,6 +13,14 @@ Currently supported runtime is only Full CLR(v4.0 or above, including client pro
     * [[Dynamic Type Handling]] - Describes how to handle dynamic types in MsgPack-CLI.
     * [[Xamarin and Unity]] - Describes about how to use MessagePack for CLI in Xamarin and Unity.
 
+* Samples
+    * [Basic Usage](https://github.com/msgpack/msgpack-cli/blob/master/samples/Samples/Sample01_BasicUsage.cs) - This sample shows basic usage of MessagePack for CLI.
+    * [Handling Dynamic Object](https://github.com/msgpack/msgpack-cli/blob/master/samples/Samples/Sample02_HandlingDynamicObject.cs) - Do you want to handle the object which value(s) are dynamically typed? This sample shows you the usage of `MessagePackObject` and provides best choice to deserialize it.
+    * [SerializationContext and Options](https://github.com/msgpack/msgpack-cli/blob/master/samples/Samples/Sample03_SerializationContextAndOptions.cs) - This sample shows how to tweak serializtion options for interoperability etc.
+    * [Custom Serializer](https://github.com/msgpack/msgpack-cli/blob/master/samples/Samples/Sample04_CustomSerializer.cs) - This sample provides how to use custom(own built) serializer you want to handle complex scenario.
+    * [Packable and Unpackable](https://github.com/msgpack/msgpack-cli/blob/master/samples/Samples/Sample05_PackableAndUnpackable.cs) - This sample shows about `IPackable` and `IUnpackable`. These are extension point for your data type to handle custom serialization.
+    * [Custom Attributes](https://github.com/msgpack/msgpack-cli/blob/master/samples/Samples/Sample06_CustomAttributes.cs) - This sample shows about some custom attributes to control serializer behavior. These are important to interop other platform bindings.
+
 * Spec:
     * [[New Message Pack Spec]] - Describes about new MessagePack specifications including `str` types and `ext` types.
 

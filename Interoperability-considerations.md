@@ -8,6 +8,12 @@ In contrust, When you used map for serialization method, ordering is not a matte
 
 If you like to use map instead of array, you can specify `SerializationContext.SerializationMethod` to `SerializationMethod.Map`.
 
+### Specify Array Element Order Explicitly
+
+When you serialize objects using default settings or `SerializationMethod.Array`, you should specify `[MessagePackMember]` attribute to the fields/properties. Compilers and Reflection API do NOT guarantee the order of the members, so the order of serialized member will be undefined unless you specify them by `[MessagePackMember]` attribute.
+
+Note: You should notice that whether your compiler/runtime truely guarantee its field order in runtime. Some platforms do, and some platforms (such as Java) do not. As you know, unless it is guaranteed by its specification, the behavior is implementation specific, so it will be changed in the future version or patch.
+
 ## Basic Type Serialization
 
 You should know that binary representations of strings, dates, times, big integers/big decimals are different on each platforms.

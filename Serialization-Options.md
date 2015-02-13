@@ -3,7 +3,7 @@ MessagePack for CLI has various options to tweak serializer behaviors. This page
 ## Overview
 
 Currently, following options are configurable via `SerializationContext`:
-* `CompatibilityOptions.PackerCompatibilityOptions' controls behavior of `Packer` that whether using new types like `bin8` `str8` `ext1`, etc. or not.
+* `CompatibilityOptions.PackerCompatibilityOptions` controls behavior of `Packer` that whether using new types like `bin8` `str8` `ext1`, etc. or not.
 * `EnumSerializationMethod` controls behavior of generated serializers that they pack `enum`s by their name (default, more interoperable, more version torrelant) or their underlying (integral) value (more efficient).
 * `SerializationMethod` controls behavior of generated serializers that they pack object properties/fields with `array` type (default, de-facto standard, and more efficient) or `map` type (more version torrelant, and the default of MessagePack C#).
 

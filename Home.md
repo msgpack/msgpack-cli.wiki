@@ -1,5 +1,6 @@
-MessagePack for CLI (Common Language Infrastructure) is a binding of the MessagePack for CLI. That is, this is not only a binding for C#,but also is able to be used from Visual Basic, F#, PowerShell, Iron Python, Iron Ruby, and so on. 
-Currently supported runtime is only Full CLR(v4.0 or above, including client profile), but drops for Silverlight(v4 or v5), Mono and Windows Phone Runtime(v7.1) is available. Note that there are no automated test suite for 'not supported' projects.
+MessagePack for CLI (Common Language Infrastructure) is an implementation of the MessagePack specification for the .NET CLI. That is, this is not only a binding for C#, but also is able to be used from Visual Basic, F#, PowerShell, Iron Python, Iron Ruby, and so on. 
+
+Currently only the Full CLR runtime is supported (v4.0 or above, including client profile), however builds for Silverlight (v4 or v5), Mono and Windows Phone runtimes (v7.1) are available. Note that there are no automated test suite for these unsupported projects.
 
 ## Contents
 

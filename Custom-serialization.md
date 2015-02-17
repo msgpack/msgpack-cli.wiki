@@ -1,24 +1,24 @@
-MessagePack for CLI built-in serialization mechanism can support most cases, but there are edge case which it does not support. For example:
-* The type defines own binary representation.
-* The requirement for serialization/deserialization speed is critical (note that default implementation generates straitforward code -- it has good performance).
-* You do not refer *.Serialization assembly in Silverlight/WindowsPhone project to reduce application size. In this case, you must use [[Manually packing/unpacking|Manual packing]] because built-in serialization mechanism is contained in those assembly.
+msgpack-cli's built-in serialization mechanism can support most cases, but there are edge cases which it does not support. For example:
+* The type defines its own binary representation.
+* The requirement for serialization/deserialization speed is critical (note that default implementation generates straightforward code -- it has good performance).
+* You do not refer `*.Serialization` assembly in Silverlight/WindowsPhone project to reduce application size. In this case, you must use [[Manually packing/unpacking|Manual packing]] because the built-in serialization mechanism is contained in those assembly.
 
-This article discuss first and second items above. See [[Manual packing]] for third item.
+This article discusses the first and second items above. See [[Manual packings]] for third item.
 
 There are two options to implement custom serialization -- `IPackable/IUnpackable` and Custom Serializer.
 
 ## IPackable
 
-The easiest way to implement custom serialization is implementing `IPackable` and `IUnpackable` on your class. In this case, you will interatct with packers/unpackers via `MessagePackObject`.
+The easiest way to implement custom serialization is implementing `IPackable` and `IUnpackable` on your class. In this case, you will interact with packers/unpackers via `MessagePackObject`.
 
-Note that serialization mechanism prefer to use registered (custom) serializer even if the type implements `IPackable` and `IUnpackable` because the runtime generate dedicated serializer for the type, which delegates actual serialization process to `IPackable`/`IUnpackable` methods.
+Note that the serialization mechanism prefers to use registered (custom) serializers even if the type implements `IPackable` and `IUnpackable` because the runtime generate dedicated serializer for the type, which delegates actual serialization process to `IPackable`/`IUnpackable` methods.
 
 The type must have default public constructor even if it implements `IPackable` and `IUnpackable`.
 
 ## Custom Serializer
 
-If you want to serialize existing types, want to share the serialization logic in a number of `MessagePackSerialier`, or the type does not have default public constructor, you can implement own custom `MessagePackSerializer`.
-In this case, you must register its instance to the using serialization context.
+If you want to serialize existing types, want to share the serialization logic in a number of `MessagePackSerialier`, or the type does not have default public constructor, you can implement your own custom `MessagePackSerializer`.
+In this case, you must register its instance to the used serialization context.
 To use custom serializer, you must do following:
 
 1. Create dedicated `SerializationContext` instance.
@@ -29,11 +29,11 @@ To use custom serializer, you must do following:
 3. Create custom serializer using dedicated serialization context.
 4. Register serializer instance to `SerialzationRepository` via `SerializationContext.Serializers` property.
 
-If you use `MessagePackSerializer.Create` to get built-in serializer, you must pass dedicated serialization context so that the generated serializers use registered custom serializers. Also, you must pass dedicated serialization context to use custom serializers in MessagePack RPC APIs.
+If you use `MessagePackSerializer.Create` to get a built-in serializer, you must pass a dedicated serialization context so that the generated serializers use registered custom serializers. Also, you must pass dedicated serialization context to use custom serializers in MessagePack RPC APIs.
 
 ### Example
 
-So, a sample custom DateTimeOffset serializer implementation is following:
+Here is a sample custom `DateTimeOffset` serializer implementation:
 
 _[C#]_
 ```c#

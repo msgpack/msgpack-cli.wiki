@@ -1,9 +1,9 @@
 This document describes the implementation of MsgPack-CLI design and implementation for it.
 
 The defacto-standard interpretation of MessagePack specification is Unicode string should be encoded UTF-8 without BOM and stores as Raw type. So, MsgPack-CLI is implemented as following:
-* Packer packes String (or Char sequence) as UTF-8 bytes on Raw type. Note that Packer provides overloaded methods which accepts System.Text.Encoding to specify custom character encoding.
-* Unpacker and MessagePackObject handles Raw type value as byte[], and they provides ReadString or AsString method which handles character decoding from unpacked Raw type value.
-* MessagePackSerializer<T> uses above primitive APIs as following rules:
- * If target field or property is String type, then UTF-8 encoding will be used. If deserializing stream contains invalid byte sequence as UTF-8, the exception would be thrown.
- * If target field or property is Byte[] type, then raw bytes will be stored as is.
+* `Packer` packs `String` (or Char sequence) as UTF-8 bytes on Raw type. Note that `Packer` provides overloaded methods which accepts `System.Text.Encoding` to specify custom character encoding.
+* `Unpacker` and `MessagePackObject` handles Raw type value as `byte[]`, and they provide `ReadString` or `AsString` methods which handle character decoding from unpacked Raw type value.
+* `MessagePackSerializer<T>` uses above primitive APIs as following rules:
+ * If target field or property is String type, then UTF-8 encoding will be used. If deserializing stream contains invalid byte sequence as UTF-8, an exception is thrown.
+ * If target field or property is `Byte[]` type, then raw bytes will be stored as is.
  * If you want to handle other encoding like Latin-1 string, Shift-JIS string etc., you must build custom serializer by hand.

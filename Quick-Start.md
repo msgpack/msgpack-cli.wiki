@@ -6,23 +6,23 @@ It's simple. Create, do, done.
 
 There are only 2 steps to serialize types.
 
-1. Invoke `MessagePackSerializer.Create<T>()` where `T` is the type of the root object you're serialising. This returns you a `MessagePackSerializer<T>` object.
+1. Invoke `MessagePackSerializer.Get<T>()` where `T` is the type of the root object you're serialising. This returns you a `MessagePackSerializer<T>` object.
 2. Invoke `Pack()` or `Unpack()` on the serialiser.
 
 A small sample is here:
 
 _[C#]_
 ```c#
-var serializer = MessagePackSerializer.Create<Foo>();
-serializer.Pack(foo, stream);
+var serializer = MessagePackSerializer.Get<Foo>();
+serializer.Pack(stream, foo);
 stream.Position = 0;
 var value = serializer.Unpack(stream);
 ```
 
 _[Visual Basic]_
 ```vbnet
-Dim serializer = MessagePackSerializer.Create(Of Foo)()
-serializer.Pack(foo, stream)
+Dim serializer = MessagePackSerializer.Get(Of Foo)()
+serializer.Pack(stream, foo)
 stream.Position = 0
 Dim value = serializer.Unpack(stream)
 ```

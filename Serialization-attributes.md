@@ -34,7 +34,7 @@ As mentioned above, you can use `DataContractAttribute` to specify MessagePack s
 
 ### Without Any Attributes
 
-If any members of the type are not marked with `MessagePackSerializerAttribute` and the type itself is not qualiged with `DataContractAttribute`, all read/write PUBLIC members (that is, fields which are not initonly and properties which have both of getter and etter) are serialized. This is useful for casual cases, but you should explicitly annotate members for many production scenarios.
+If any members of the type are not marked with `MessagePackMemberAttribute` and the type itself is not qualiged with `DataContractAttribute`, all read/write PUBLIC members (that is, fields which are not readonly and properties which have both of getter and setter) are serialized. This is useful for casual cases, but you should explicitly annotate members for many production scenarios.
 
 ####  NonSerialized
 

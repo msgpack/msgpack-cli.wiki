@@ -79,18 +79,7 @@ If you don't like DLL style asset, you can import MessagePack for CLI source cod
 1. If you have not been have Unity project, create it.
 1. Remember the root directory of the Assets directory.
 1. Get zip file from github releases page and expand it.
-
-### Import Core Library 
-
-1. Open command prompt or terminal.
-1. Run following command:
-```powershell
-powershell .\PackUnity.ps1
-```
-```shell
-.\PackUnity.sh
-```
-1. Import `MsgPack.unitypackage`
+1. Copy sources which are described in src/MsgPack.Unity3D/MsgPack.Unity3D.csproj
 
 ### Generate Serializers
 
@@ -110,11 +99,10 @@ mpu.exe -s -n MyProduct.MsgPackSerializers -o /path-to-asset-root/MsgPackSeriali
 
 ## Limitations of Xamarin
 
-* Some generics (such as `IEnumerable<int>`) causes `ExecutionEngineException`. It is limitations of Mono (for iOS), so please wait for Mono update.
-* You have to pre-generate serializers with `SerializerGenerator` API (or you can do via `mpu.exe` command line tool too).
+* Some generics (such as `List<int>.Enumerator`) causes `ExecutionEngineException`. It is limitations of Mono (for iOS). MessagePack for CLI 0.6 has many workarounds for them, but issues might exist yet.
+* Xamarin iOS does not support dynamic code generation due to iOS limitation, so MessagePack for CLI uses reflection based implementation, they are slower than code generation implementation. You can pre-generate serializers with `SerializerGenerator` API (or you can do via `mpu.exe` command line tool too) to avoid this limitation.
 
 ## Limitations of Unity
 
-* Some generics (such as `IEnumerable<int>`) causes `ExecutionEngineException`. It is limitations of Unity (for iOS), so please wait for Unity runtime update.
-* Runtime (on-the-fly) generation are not supported on value types.
-* You have to pre-generate serializers with `SerializerGenerator` API (or you can do via `mpu.exe` command line tool too).
+* ALL limitations for Xamarin are also applied to Unity.
+* Unity has additional limitation related to generics, so best option is avoiding generics as possible. MessagePack for CLI 0.6 has many workarounds for them, but issues may exist yet.

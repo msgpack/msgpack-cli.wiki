@@ -7,6 +7,12 @@ Currently, following options are configurable via `SerializationContext`:
 * `EnumSerializationMethod` controls behavior of generated serializers that they pack `enum`s by their name (default, more interoperable, more version torrelant) or their underlying (integral) value (more efficient).
 * `SerializationMethod` controls behavior of generated serializers that they pack object properties/fields with `array` type (default, de-facto standard, and more efficient) or `map` type (more version torrelant, and the default of MessagePack C#).
 
+Remember that all settings related to serializers are managed in single `SerializationContext` which was used to generate serializers or was registered custom serializers. That means you can manage multiple configuration using multiple `SerializationContext` objects.
+
+## Compatibility and Configuration
+
+As of 0.6.0, default behavior uses new and safe format, so some behaviors are not compatible with older versions default settings. If you face issues for them, you can easily switch back to older compatible "classic" behavior with `SerializationContext.ConfigureClassic()` method.
+
 ## Details about `PackerCompabitibilityOptions`
 
 Historically, MessagePack protocol had not supported distinction between strings and raw binaries to acomplish flexibility like Ruby and C. But some people argued that the distinction was useful in Web languages like JavaScript in patricular. In the end, a protocol author @fsyuki and each language binding comitters decided to extend prptocol. But, unfortunatelly, because there ware many bindins already implemented, it was hard to switch all users to new protocol, so it was recommended that each bindings implemented 'compatibility mode' to absove protocol incompatibility.

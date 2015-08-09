@@ -14,6 +14,22 @@ When you serialize objects using default settings or `SerializationMethod.Array`
 
 Note: You should notice that whether your compiler/runtime truely guarantee its field order in runtime. Some platforms do, and some platforms (such as Java) do not. As you know, unless it is guaranteed by its specification, the behavior is implementation specific, so it will be changed in the future version or patch.
 
+### Binary, Ext and Compatibility
+
+As of 0.6.0-b4, msgpack `bin` and  `ext` type are implicitly used in packing, but it required to specify explicitly compatibility options before 0.6.0-b4. In addition, you might want to disable these types to interop with legacy unpackers. The compatibility options are exposed by `PackerCompatibilityOptions` enum, which is apeared in a parameter of `Packer.Create` factory method and `SerializationContext.CompatibilityOptions` property.
+
+### DateTime Precision and Compatibility
+
+Unfortunately, there are no consensus abput interoperable datetime format in binary because of many considerations including:
+* When is the epoc best? Many *nix friendly systems use 1970, but it looks unnatural.
+* How about the precision? More precision can represent more precise time, but it loses compactness or/and range.
+* How about the range? Do you really use the datetime of 30,000 years before/after now?
+* There are various eras in the world. Although it looks reasonable to use Gregorian calendar, some people might not be able to accept.
+
+If you are intersted in this issue, you can post the issue for entire msgpack protocol in [https://github.com/msgpack/msgpack/issues].
+
+For the present(as of 0.6.0), MessagePack for CLI uses 64/96bit representation for `DateTime` and `DateTimeOffset` using their native binary representations. It can prevent unexpected data loss, but it loses interoperability and backward compatibility. In past, they are serialized as unix epoc time format, it was more interoperable but caused data loss accidents. You can still switch the behavior to accomplish interoperability or backward compatibility with setting `SerializationContext.DefaultDateTimeConversionMethod`.
+
 ## Basic Type Serialization
 
 You should know that binary representations of strings, dates, times, big integers/big decimals are different on each platforms.

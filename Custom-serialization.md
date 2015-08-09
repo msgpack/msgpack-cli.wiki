@@ -27,7 +27,7 @@ To use custom serializer, you must do following:
     * `UnpackFromCore` method. It is similar to `IUnpackable.UnpackFrom` method. Implement unpacking logic which pulls data from the stream via `Unpacker` object and deserialize to newly created instance.
     * Optional `UnpackToCore` method. If `T` is collection and it has public default constructor, this method implements item feeding style deserialization. Specifically, if the hosted type has `T` type member which is read only and initialized in its constructor, the serializer will use `UnpackTo` to deserialize elements for the read only collection member.
 3. Create custom serializer using dedicated serialization context.
-4. Register serializer instance to `SerialzationRepository` via `SerializationContext.Serializers` property.
+4. Register serializer instance to `SerialzationRepository` via `SerializationContext.Serializers` property. As of 0.6.0, you can register on demand via the event handler for `SerializationContext.ResolveSerializer` event.
 
 If you use `MessagePackSerializer.Create` to get a built-in serializer, you must pass a dedicated serialization context so that the generated serializers use registered custom serializers. Also, you must pass dedicated serialization context to use custom serializers in MessagePack RPC APIs.
 

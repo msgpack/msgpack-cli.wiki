@@ -28,5 +28,3 @@ Dim value = serializer.Unpack(stream)
 ```
 
 **Note:** Of course, you must add assembly reference to `MsgPack.dll` to your project.
-
-**Note:** For Silverlight and WindowsPhone, there are 2 assemblies, and both of them are required to build the above code. If you want to reduce assembly size, see [Manual Packings](./ManualPackings.md) -- it is the reason two assemblies exist.

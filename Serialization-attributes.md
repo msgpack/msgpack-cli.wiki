@@ -39,3 +39,8 @@ If any members of the type are not marked with `MessagePackMemberAttribute` and 
 ####  NonSerialized
 
 You can exclude members from serialization via `NonSerializedAttribute`.
+
+### Polymorphism
+
+For `[MessagePackKnownType]`, `[MessagePackKnownCollectionItemType]`, `[MessagePackKnownDictionaryKeyType]`, `[MessagePackKnownTupleItemType]`, `[MessagePackRuntimeType]`, `[MessagePackRuntimeCollectionItemType]`, `[MessagePackRuntimeDictionaryKeyType]`, and `[MessagePackRuntimeTupleItemType]` see [Polymorphism].
+

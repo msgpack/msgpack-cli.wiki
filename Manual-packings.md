@@ -29,6 +29,10 @@ Note that an unpacker does not distinguish the actual form for a value in the st
 
 There are no "Feeding" API in the Unpacker because the source `Stream` object should handle it such as `NetworkStream` does. 
 
+#### Fast Reader
+
+Unfortunately, `MessagePackObject` construction involves some overhead to deserialization, so there are fast pathes to read MessagePack binary faster -- they are `ReadXxx` methods. See API docs for more information.
+
 ### Unpacking
 
 The `Unpacking` class defines static methods to directly unpack various type values from the source stream. This API is intended to usually be used in unit testing. 

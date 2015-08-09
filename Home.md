@@ -1,6 +1,22 @@
 MessagePack for CLI (Common Language Infrastructure) is an implementation of the MessagePack specification for the .NET CLI. That is, this is not only a binding for C#, but also is able to be used from Visual Basic, F#, PowerShell, Iron Python, Iron Ruby, and so on. 
+Currently supported runtimes are following:
 
-Currently only the Full CLR runtime is supported (v4.0 or above, including client profile), however builds for Silverlight (v4 or v5), Mono and Windows Phone runtimes (v7.1) are available. Note that there are no automated test suite for these unsupported projects.
+* Fully-Supported(tests are automated):
+    * Desktop CLR(3.5, 4.0, 4.5)
+    * Windows Runtime 8/8.1 - Tested by official MSTest.
+    * Windows Phone Silverlight 8 - Tested by official MSTest.
+    * Xamarin Android - Tested by Xamarin's emulator.
+    * Xamarin iOS - Tested by iPad, latest iOS.
+    * Unity3D (AOT only) - Tested with Mono 2.6.3 AOT, so some issues might remain. There are 2 flavor for Unity3D builds.
+* Experimental(maintenanced but tests are not automated):
+    * Mono - It should work if there is no compatibility bugs. Note that .Mono solution only differ in AppDomain/Code Access Security related unit test code, so you should be able to use desktop build as is.
+    * Silverlight5
+* Not Supported - Your contribution is welcome
+    * UWP - It will be supported in 0.6.x including .NET Native.
+    * CoreCLR - It will be supported in 0.6.x.
+    * Unity3D (IL2CPP) - It will be supported in future.
+    * .NET Compact Framework
+    * .NET Microframework
 
 ## Contents
 
@@ -28,10 +44,12 @@ Currently only the Full CLR runtime is supported (v4.0 or above, including clien
 * Advanced:
     * [[Serialization Options]] - Describes about various serialization options including enum serialization, object serialization, and protocol options.
     * [[Interoperability Considerations]] - Describes some considerations for iteroperability.
+    * [[Polymorhism]] - Describes about polymorphism for the members to be serialized/deserialized.
     * [[Built-in Serializer Specifications]] - Describes some considerations for iteroperability.
     * [[Manual Packings]] - Describes manual packings for advanced scenario.
     * [[Serializer Lifetimes]] - Describes serializer life times and how to share serializers.
-    * [[Custom Serialization]] - Describe how to create custom serializer to support own serialization logic.
+    * [[Custom Serialization]] - Describes how to create custom serializer to support own serialization logic.
+    * [[Serialization Architecture]] - Describes architecture view of the library.
     * [[Implementation Notes]] - Implementation notes for code reader.
 
 ## Features

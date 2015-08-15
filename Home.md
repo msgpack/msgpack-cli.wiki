@@ -44,7 +44,7 @@ Currently supported runtimes are following:
 * Advanced:
     * [[Serialization Options]] - Describes about various serialization options including enum serialization, object serialization, and protocol options.
     * [[Interoperability Considerations]] - Describes some considerations for iteroperability.
-    * [[Polymorhism]] - Describes about polymorphism for the members to be serialized/deserialized.
+    * [[Polymorphism]] - Describes about polymorphism for the members to be serialized/deserialized.
     * [[Built-in Serializer Specifications]] - Describes some considerations for iteroperability.
     * [[Manual Packings]] - Describes manual packings for advanced scenario.
     * [[Serializer Lifetimes]] - Describes serializer life times and how to share serializers.

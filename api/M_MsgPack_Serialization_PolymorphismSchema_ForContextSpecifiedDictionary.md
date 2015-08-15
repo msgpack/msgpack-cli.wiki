@@ -1,0 +1,76 @@
+# PolymorphismSchema.ForContextSpecifiedDictionary Method 
+ 
+
+Creates a new instance of the <a href="T_MsgPack_Serialization_PolymorphismSchema">PolymorphismSchema</a> class for dictionary object which uses declared type or context specified concrete type.
+
+**Namespace:**&nbsp;<a href="N_MsgPack_Serialization">MsgPack.Serialization</a><br />**Assembly:**&nbsp;MsgPack (in MsgPack.dll) Version: 0.6.0
+
+## Syntax
+
+**C#**<br />
+``` C#
+[EditorBrowsableAttribute(EditorBrowsableState.Never)]
+public static PolymorphismSchema ForContextSpecifiedDictionary(
+	Type targetType,
+	PolymorphismSchema keySchema,
+	PolymorphismSchema valueSchema
+)
+```
+
+**VB**<br />
+``` VB
+<EditorBrowsableAttribute(EditorBrowsableState.Never)>
+Public Shared Function ForContextSpecifiedDictionary ( 
+	targetType As Type,
+	keySchema As PolymorphismSchema,
+	valueSchema As PolymorphismSchema
+) As PolymorphismSchema
+```
+
+**VB Usage**<br />
+``` VB Usage
+Dim targetType As Type
+Dim keySchema As PolymorphismSchema
+Dim valueSchema As PolymorphismSchema
+Dim returnValue As PolymorphismSchema
+
+returnValue = PolymorphismSchema.ForContextSpecifiedDictionary(targetType, 
+	keySchema, valueSchema)
+```
+
+**C++**<br />
+``` C++
+public:
+[EditorBrowsableAttribute(EditorBrowsableState::Never)]
+static PolymorphismSchema^ ForContextSpecifiedDictionary(
+	Type^ targetType, 
+	PolymorphismSchema^ keySchema, 
+	PolymorphismSchema^ valueSchema
+)
+```
+
+**F#**<br />
+``` F#
+[<EditorBrowsableAttribute(EditorBrowsableState.Never)>]
+static member ForContextSpecifiedDictionary : 
+        targetType : Type * 
+        keySchema : PolymorphismSchema * 
+        valueSchema : PolymorphismSchema -> PolymorphismSchema 
+
+```
+
+
+#### Parameters
+&nbsp;<dl><dt>targetType</dt><dd>Type: <a href="http://msdn2.microsoft.com/en-us/library/42892f65" target="_self">System.Type</a><br />The type of the serialization target.</dd><dt>keySchema</dt><dd>Type: <a href="T_MsgPack_Serialization_PolymorphismSchema">MsgPack.Serialization.PolymorphismSchema</a><br />The schema for dictionary keys of the serialization target dictionary.</dd><dt>valueSchema</dt><dd>Type: <a href="T_MsgPack_Serialization_PolymorphismSchema">MsgPack.Serialization.PolymorphismSchema</a><br />The schema for dictionary values of the serialization target dictionary.</dd></dl>
+
+#### Return Value
+Type: <a href="T_MsgPack_Serialization_PolymorphismSchema">PolymorphismSchema</a><br />A new instance of the <a href="T_MsgPack_Serialization_PolymorphismSchema">PolymorphismSchema</a> class for dictionary object which uses declared type or context specified concrete type.
+
+## Exceptions
+&nbsp;<table><tr><th>Exception</th><th>Condition</th></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/27426hcy" target="_self">ArgumentNullException</a></td><td>*targetType* is `null`.</td></tr></table>
+
+## See Also
+
+
+#### Reference
+<a href="T_MsgPack_Serialization_PolymorphismSchema">PolymorphismSchema Class</a><br /><a href="N_MsgPack_Serialization">MsgPack.Serialization Namespace</a><br />

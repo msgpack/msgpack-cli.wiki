@@ -1,0 +1,27 @@
+# MessagePackObject&nbsp;Explicit Conversion Operators
+ 
+
+
+## Overload List
+&nbsp;<table><tr><th></th><th>Name</th><th>Description</th></tr><tr><td>![Public operator](media/puboperator.gif "Public operator")![Static member](media/static.gif "Static member")</td><td><a href="M_MsgPack_MessagePackObject_op_Explicit">Explicit(MessagePackObject to Boolean)</a></td><td>
+Convert this instance to <a href="http://msdn2.microsoft.com/en-us/library/a28wyd50" target="_self">Boolean</a> instance.</td></tr><tr><td>![Public operator](media/puboperator.gif "Public operator")![Static member](media/static.gif "Static member")</td><td><a href="M_MsgPack_MessagePackObject_op_Explicit_1">Explicit(MessagePackObject to Byte)</a></td><td>
+Convert this instance to <a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y" target="_self">Byte</a> instance.</td></tr><tr><td>![Public operator](media/puboperator.gif "Public operator")![Static member](media/static.gif "Static member")</td><td><a href="M_MsgPack_MessagePackObject_op_Explicit_2">Explicit(MessagePackObject to SByte)</a></td><td>
+Convert this instance to <a href="http://msdn2.microsoft.com/en-us/library/f71b253d" target="_self">SByte</a> instance.</td></tr><tr><td>![Public operator](media/puboperator.gif "Public operator")![Static member](media/static.gif "Static member")</td><td><a href="M_MsgPack_MessagePackObject_op_Explicit_3">Explicit(MessagePackObject to Int16)</a></td><td>
+Convert this instance to <a href="http://msdn2.microsoft.com/en-us/library/e07e6fds" target="_self">Int16</a> instance.</td></tr><tr><td>![Public operator](media/puboperator.gif "Public operator")![Static member](media/static.gif "Static member")</td><td><a href="M_MsgPack_MessagePackObject_op_Explicit_4">Explicit(MessagePackObject to UInt16)</a></td><td>
+Convert this instance to <a href="http://msdn2.microsoft.com/en-us/library/s6eyk10z" target="_self">UInt16</a> instance.</td></tr><tr><td>![Public operator](media/puboperator.gif "Public operator")![Static member](media/static.gif "Static member")</td><td><a href="M_MsgPack_MessagePackObject_op_Explicit_5">Explicit(MessagePackObject to Int32)</a></td><td>
+Convert this instance to <a href="http://msdn2.microsoft.com/en-us/library/td2s409d" target="_self">Int32</a> instance.</td></tr><tr><td>![Public operator](media/puboperator.gif "Public operator")![Static member](media/static.gif "Static member")</td><td><a href="M_MsgPack_MessagePackObject_op_Explicit_6">Explicit(MessagePackObject to UInt32)</a></td><td>
+Convert this instance to <a href="http://msdn2.microsoft.com/en-us/library/ctys3981" target="_self">UInt32</a> instance.</td></tr><tr><td>![Public operator](media/puboperator.gif "Public operator")![Static member](media/static.gif "Static member")</td><td><a href="M_MsgPack_MessagePackObject_op_Explicit_7">Explicit(MessagePackObject to Int64)</a></td><td>
+Convert this instance to <a href="http://msdn2.microsoft.com/en-us/library/6yy583ek" target="_self">Int64</a> instance.</td></tr><tr><td>![Public operator](media/puboperator.gif "Public operator")![Static member](media/static.gif "Static member")</td><td><a href="M_MsgPack_MessagePackObject_op_Explicit_8">Explicit(MessagePackObject to UInt64)</a></td><td>
+Convert this instance to <a href="http://msdn2.microsoft.com/en-us/library/06cf7918" target="_self">UInt64</a> instance.</td></tr><tr><td>![Public operator](media/puboperator.gif "Public operator")![Static member](media/static.gif "Static member")</td><td><a href="M_MsgPack_MessagePackObject_op_Explicit_9">Explicit(MessagePackObject to Single)</a></td><td>
+Convert this instance to <a href="http://msdn2.microsoft.com/en-us/library/3www918f" target="_self">Single</a> instance.</td></tr><tr><td>![Public operator](media/puboperator.gif "Public operator")![Static member](media/static.gif "Static member")</td><td><a href="M_MsgPack_MessagePackObject_op_Explicit_10">Explicit(MessagePackObject to Double)</a></td><td>
+Convert this instance to <a href="http://msdn2.microsoft.com/en-us/library/643eft0t" target="_self">Double</a> instance.</td></tr><tr><td>![Public operator](media/puboperator.gif "Public operator")![Static member](media/static.gif "Static member")</td><td><a href="M_MsgPack_MessagePackObject_op_Explicit_11">Explicit(MessagePackObject to String)</a></td><td>
+Convert this instance to <a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf" target="_self">String</a> instance.</td></tr><tr><td>![Public operator](media/puboperator.gif "Public operator")![Static member](media/static.gif "Static member")</td><td><a href="M_MsgPack_MessagePackObject_op_Explicit_12">Explicit(MessagePackObject to Byte[])</a></td><td>
+Convert this instance to <a href="http://msdn2.microsoft.com/en-us/library/yyb1w04y" target="_self">Byte</a>[] instance.</td></tr><tr><td>![Public operator](media/puboperator.gif "Public operator")![Static member](media/static.gif "Static member")</td><td><a href="M_MsgPack_MessagePackObject_op_Explicit_13">Explicit(MessagePackObject to MessagePackExtendedTypeObject)</a></td><td>
+Convert this instance to <a href="T_MsgPack_MessagePackExtendedTypeObject">MessagePackExtendedTypeObject</a> instance.</td></tr></table>&nbsp;
+<a href="#messagepackobject&nbsp;explicit-conversion-operators">Back to Top</a>
+
+## See Also
+
+
+#### Reference
+<a href="T_MsgPack_MessagePackObject">MessagePackObject Structure</a><br /><a href="N_MsgPack">MsgPack Namespace</a><br />

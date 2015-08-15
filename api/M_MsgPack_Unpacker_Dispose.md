@@ -1,0 +1,47 @@
+# Unpacker.Dispose Method 
+ 
+
+Releases all managed resources.
+
+**Namespace:**&nbsp;<a href="N_MsgPack">MsgPack</a><br />**Assembly:**&nbsp;MsgPack (in MsgPack.dll) Version: 0.6.0
+
+## Syntax
+
+**C#**<br />
+``` C#
+public void Dispose()
+```
+
+**VB**<br />
+``` VB
+Public Sub Dispose
+```
+
+**VB Usage**<br />
+``` VB Usage
+Dim instance As Unpacker
+
+instance.Dispose()
+```
+
+**C++**<br />
+``` C++
+public:
+virtual void Dispose() sealed
+```
+
+**F#**<br />
+``` F#
+abstract Dispose : unit -> unit 
+override Dispose : unit -> unit 
+```
+
+
+#### Implements
+<a href="http://msdn2.microsoft.com/en-us/library/es4s3w1d" target="_self">IDisposable.Dispose()</a><br />
+
+## See Also
+
+
+#### Reference
+<a href="T_MsgPack_Unpacker">Unpacker Class</a><br /><a href="Overload_MsgPack_Unpacker_Dispose">Dispose Overload</a><br /><a href="N_MsgPack">MsgPack Namespace</a><br />

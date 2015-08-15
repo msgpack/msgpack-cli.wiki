@@ -1,0 +1,64 @@
+# SerializerGenerator.GenerateCode Method (Type[])
+ 
+
+Generates source codes which implement auto-generated serializer types for specified types with default configuration.
+
+**Namespace:**&nbsp;<a href="N_MsgPack_Serialization">MsgPack.Serialization</a><br />**Assembly:**&nbsp;MsgPack (in MsgPack.dll) Version: 0.6.0
+
+## Syntax
+
+**C#**<br />
+``` C#
+public static IEnumerable<string> GenerateCode(
+	params Type[] targetTypes
+)
+```
+
+**VB**<br />
+``` VB
+Public Shared Function GenerateCode ( 
+	ParamArray targetTypes As Type()
+) As IEnumerable(Of String)
+```
+
+**VB Usage**<br />
+``` VB Usage
+Dim targetTypes As Type()
+Dim returnValue As IEnumerable(Of String)
+
+returnValue = SerializerGenerator.GenerateCode(targetTypes)
+```
+
+**C++**<br />
+``` C++
+public:
+static IEnumerable<String^>^ GenerateCode(
+	... array<Type^>^ targetTypes
+)
+```
+
+**F#**<br />
+``` F#
+static member GenerateCode : 
+        targetTypes : Type[] -> IEnumerable<string> 
+
+```
+
+
+#### Parameters
+&nbsp;<dl><dt>targetTypes</dt><dd>Type: <a href="http://msdn2.microsoft.com/en-us/library/42892f65" target="_self">System.Type</a>[]<br />The target types where serializer types to be generated.</dd></dl>
+
+#### Return Value
+Type: <a href="http://msdn2.microsoft.com/en-us/library/9eekhta0" target="_self">IEnumerable</a>(<a href="http://msdn2.microsoft.com/en-us/library/s1wwdcbf" target="_self">String</a>)<br />A file path collection which correspond to codes generated to *targetTypes*.
+
+## Exceptions
+&nbsp;<table><tr><th>Exception</th><th>Condition</th></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/27426hcy" target="_self">ArgumentNullException</a></td><td>*targetTypes* is `null`.</td></tr><tr><td><a href="http://msdn2.microsoft.com/en-us/library/akw26cdk" target="_self">SerializationException</a></td><td>Failed to generate a serializer because of *targetTypes*.</td></tr></table>
+
+## Remarks
+Serializer types for dependent types which are refered from specified *targetTypes* are NOT generated. This method just generate serializer types for specified types.
+
+## See Also
+
+
+#### Reference
+<a href="T_MsgPack_Serialization_SerializerGenerator">SerializerGenerator Class</a><br /><a href="Overload_MsgPack_Serialization_SerializerGenerator_GenerateCode">GenerateCode Overload</a><br /><a href="N_MsgPack_Serialization">MsgPack.Serialization Namespace</a><br />

@@ -20,6 +20,10 @@ Currently supported runtimes are following:
 
 ## Contents
 
+* API Documents
+    * [Online API document](http://cli.msgpack.org/doc/top.html)
+    * [.chm file distribution](http://cli.msgpack.org/dist/MessagePackCLI.chm)
+
 * Usage:
     * [[Quick Start]] - Quick start for serialization.
     * [[MessagePackObject]] - `MessagePackObject` supports _MessagePack dynamic typing nature_ in strongly typed CLI style.
@@ -64,8 +68,6 @@ Currently supported runtimes are following:
 
 ## RPC
 
-If you are instresting for MessagePack RPC for CLI, please see [document on the RPC repository](https://github.com/yfakariya/msgpack-rpc-cli/wiki/).
-
 ## Limitations
 
 ### Serialization
@@ -74,17 +76,9 @@ If you are instresting for MessagePack RPC for CLI, please see [document on the 
 
 MessagePack for CLI does **NOT** support cyclic references. This is differ from runtime serializer like `BinaryFormatter`. This is intended specification, because many bindings also do not support cyclic references, it is nonsense to support cyclic reference. When you want to serialize object in compact binary format supporting cyclic reference, built-in `BinaryFormatter` is reasonable choice.
 
-#### Date/Time
-
-_This is a limitation of the MessagePack spec._ There are no canonical specification to serialize date/time value, but the de facto is usage of the Unix epoc which is an epoc from January 1st, 1970 by milliseconds. MessagePack for CLI is compliant for this, so less significant digits and timezone related information of `DateTime`/`DateTimeOffset` will be lost. Note that built-in serealiers pack them in UTC time.
-
 ##### Leap Seconds
 
 Many environments does not consider leap seconds. Therefore, in terms of interoperability, you SHOULD NOT expect the destination handles it, espicially using epoc time as a serealization format(it is default behavior). If you have to handle leap second, you can use ISO-XXX formatted date-time string to tell it, but remember the destination might not be able to interpret it.
-
-#### String
-
-_This is a limitation of the MessagePack spec._ There are no canonical specification for string, but de facto is packing string as raw type containing UTF-8 encoded Unicode character sequence without BOM.
 
 #### Big Array/Map
 
@@ -95,10 +89,6 @@ By design, collections of CLI implementation can have their items up to Int32.Ma
 #### NUnit assertion
 
 NUnit sometimes reports assertion error for comparing MessagePackObject and compatible type. This is because NUnit does not handle implicit type conversion on the asserion logic. You can avoid it with direct invokation to the MessagePackObject.Equals().
-
-#### Windows Phone 7.1
-
-Currently, typed serializer is not available in Windows Phone runtime because MessagePack for CLI uses TypeBuilder API which is not included in the runtime. This limitation will be removed in the future. You can use MessagePack via IPackable mechanism, however.
 
 ### Enviroment
 

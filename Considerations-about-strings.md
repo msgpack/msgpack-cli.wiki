@@ -1,6 +1,8 @@
 This document describes the implementation of MsgPack-CLI design and implementation for it.
 
-The defacto-standard interpretation of MessagePack specification is Unicode string should be encoded UTF-8 without BOM and stores as Raw type. So, MsgPack-CLI is implemented as following:
+The de-facto standard interpretation of MessagePack specification is that a Unicode string should be encoded as UTF-8 without BOM and stored on Raw type.
+
+MsgPack-CLI is implemented as following:
 * `Packer` packs `String` (or Char sequence) as UTF-8 bytes on Raw type. Note that `Packer` provides overloaded methods which accepts `System.Text.Encoding` to specify custom character encoding.
 * `Unpacker` and `MessagePackObject` handles Raw type value as `byte[]`, and they provide `ReadString` or `AsString` methods which handle character decoding from unpacked Raw type value.
 * `MessagePackSerializer<T>` uses above primitive APIs as following rules:

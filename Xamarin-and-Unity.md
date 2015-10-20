@@ -75,27 +75,27 @@ You must setup serialization context to use generated serializers as following:
 
 ## How to Use in Unity3D using Source
 
-**These instructions do not support new corlib only enabled organizations. So, you must tweak assets using Unity3D.csproj or Unity3D.Full.csproj.**
-
 If you don't like DLL style asset, you can import MessagePack for CLI source code to the assets as follows.
 
 ### Preparation
 
 1. If you have not been have Unity project, create it.
 1. Remember the root directory of the Assets directory.
-1. Get zip file from github releases page and expand it.
+1. Check out source tree.
 
 ### Import Core Library 
 
-1. Open command prompt or terminal.
-1. Run following command:
-```powershell
-powershell .\PackUnity.ps1
+1. Open command prompt or terminal on tools/mpu/bin.
+1. Run following command to copy source tree for Unity asset:
+```cmd
+mpu.exe -l -o <OUTPUT_DIR>
 ```
 ```shell
-.\PackUnity.sh
+mono mpu.exe -l -o <OUTPUT_DIR>
 ```
-1. Import `MsgPack.unitypackage`
+1. Import generated source tree to your Assets library.
+
+If you want to build "unity3d-full" source code, you must define `MSGPACK_UNITY_FULL` compilation constant in project settings.
 
 ## Generate Serializers
 
@@ -125,9 +125,10 @@ mpu.exe -s -n MyProduct.MsgPackSerializers -o /path-to-asset-root/MsgPackSeriali
 
 * ALL limitations for Xamarin are also applied to Unity.
 * Unity has additional limitation related to generics, so best option is avoiding generics as possible. MessagePack for CLI 0.6 has many workarounds for them, but issues may exist yet.
+** As of 0.6.5, you can use `MessagePackSerializer.PrepareType<T>()` for value types. It should solve `ExecutionEngineException` related to `SerializationContext.GetSerializer<T>(object)` or `BoxingGenericEqualityComparer` issues of `Dictionary<TKey, TValue>`.
 * Some generics (such as `IEnumerable<int>`) causes `ExecutionEngineException`. It is limitations of Unity (for iOS). Consider using boxing. As of 0.6.0, MessagePack for CLI uses boxing and reflections heavily for Unity build to avoid this problem.
 * Nested value type generics like `KeyValuePair<string, DateTimeOffset>` are not supported. To enable them, you must register custom serializer. See test/MsgPack.UnitTest.Unity3D/Serialization/AotWorkarounds.cs for example.
-* You can use "corlib only" subset. You must use Unidy3D/MsgPack.dll in the distributed .zip file. Note that the build cannot refer `System.dll` and `System.Core.dll`, so some built-in serializers for FCL collections are disabled.
-    * You can use the build for "full" subset, it is Unity3D.Full/MsgPack.dll.
-* Stripping
-* IL2CPP is not supported yet... Please help us via reporting issues and submitting pull-requests.
+* You can use "corlib only" subset. You must use unity3d\MsgPack.dll in the distributed .zip file. Note that the build cannot refer `System.dll` and `System.Core.dll`, so some built-in serializers for FCL collections are disabled.
+    * You can use the build for "full" subset, it is unity3d-full/MsgPack.dll.
+* Stripping is not supported.
+* IL2CPP supporting is in progress... Please help us via reporting issues and submitting pull-requests.

@@ -76,9 +76,9 @@ Currently supported runtimes are following:
 
 MessagePack for CLI does **NOT** support cyclic references. This is differ from runtime serializer like `BinaryFormatter`. This is intended specification, because many bindings also do not support cyclic references, it is nonsense to support cyclic reference. When you want to serialize object in compact binary format supporting cyclic reference, built-in `BinaryFormatter` is reasonable choice.
 
-##### Leap Seconds
+#### Leap Seconds
 
-Many environments does not consider leap seconds. Therefore, in terms of interoperability, you SHOULD NOT expect the destination handles it, espicially using epoc time as a serealization format(it is default behavior). If you have to handle leap second, you can use ISO-XXX formatted date-time string to tell it, but remember the destination might not be able to interpret it.
+Many environments do not consider leap seconds. Therefore, in terms of interoperability, you SHOULD NOT expect that the destination handles it, especially using epoc time as a serialization format (it is the default behavior). If you have to handle leap seconds, you can use ISO-XXX formatted date-time strings, but remember the destination might not be able to interpret it.
 
 #### Big Array/Map
 

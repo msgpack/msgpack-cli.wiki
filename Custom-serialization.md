@@ -51,7 +51,8 @@ public class CustomDateTimeOffsetSerializer : MessagePackSerializer<DateTimeOffs
 
     protected override void PackToCore( Packer packer, DateTimeOffset value )
     {
-        // First, pack array length (or map length)
+        // First, pack array length (or map length).
+        // It should be a number of members of the object to be serialized.
         packer.PackArrayHeader( 2 );
 
         // If you choice array encoding, just pack fields in order.

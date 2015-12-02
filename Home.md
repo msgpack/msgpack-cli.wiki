@@ -1,22 +1,23 @@
-MessagePack for CLI (Common Language Infrastructure) is an implementation of the MessagePack specification for the .NET CLI. That is, this is not only a binding for C#, but also is able to be used from Visual Basic, F#, PowerShell, Iron Python, Iron Ruby, and so on. 
+MessagePack for CLI (Common Language Infrastructure) is an implementation of the MessagePack specification for the .NET CLI. That is, this is not only a binding for C#, but also is able to be used from Visual Basic, F#, PowerShell, Iron Python, Iron Ruby, and so on.
+
 Currently supported runtimes are following:
 
 * Fully-Supported(tests are automated):
-    * Desktop CLR(3.5, 4.0, 4.5)
+    * Desktop CLR (3.5, 4.0, 4.5)
     * Windows Runtime 8/8.1 - Tested by official MSTest.
     * Windows Phone Silverlight 8 - Tested by official MSTest.
     * Xamarin Android - Tested by Xamarin's emulator.
     * Xamarin iOS - Tested by iPad, latest iOS.
     * Unity3D (AOT only) - Tested with Mono 2.6.3 AOT, so some issues might remain. There are 2 flavor for Unity3D builds.
-* Experimental(maintenanced but tests are not automated):
+* Experimental (maintained, but tests are not automated):
     * Mono - It should work if there is no compatibility bugs. Note that .Mono solution only differ in AppDomain/Code Access Security related unit test code, so you should be able to use desktop build as is.
-    * Silverlight5
+    * Silverlight 5
 * Not Supported - Your contribution is welcome
     * UWP - It will be supported in 0.6.x including .NET Native.
     * CoreCLR - It will be supported in 0.6.x.
     * Unity3D (IL2CPP) - It will be supported in future.
     * .NET Compact Framework
-    * .NET Microframework
+    * .NET Micro Framework
 
 ## Contents
 
@@ -29,8 +30,8 @@ Currently supported runtimes are following:
     * [[MessagePackObject]] - `MessagePackObject` supports _MessagePack dynamic typing nature_ in strongly typed CLI style.
     * [[Serialization Attributes]] - Describes custom attributes which control serialization for improve interoperability.
     * [[Serialization Requirements]] - Describes requirements of serialization for your own types.
-    * [[Conderations About Strings]] - Describes about string handling in MsgPack-CLI.
-    * [[Default Collections]] - Describes abount well known abstract collections in MsgPack-CLI.
+    * [[Considerations About Strings]] - Describes about string handling in MsgPack-CLI.
+    * [[Default Collections]] - Describes well known abstract collections in MsgPack-CLI.
     * [[Dynamic Type Handling]] - Describes how to handle dynamic types in MsgPack-CLI.
     * [[Xamarin and Unity]] - Describes about how to use MessagePack for CLI in Xamarin and Unity.
 
@@ -47,9 +48,9 @@ Currently supported runtimes are following:
 
 * Advanced:
     * [[Serialization Options]] - Describes about various serialization options including enum serialization, object serialization, and protocol options.
-    * [[Interoperability Considerations]] - Describes some considerations for iteroperability.
+    * [[Interoperability Considerations]] - Describes some considerations for interoperability.
     * [[Polymorphism]] - Describes about polymorphism for the members to be serialized/deserialized.
-    * [[Built-in Serializer Specifications]] - Describes some considerations for iteroperability.
+    * [[Built-in Serializer Specifications]] - Describes some considerations for interoperability.
     * [[Manual Packings]] - Describes manual packings for advanced scenario.
     * [[Serializer Lifetimes]] - Describes serializer life times and how to share serializers.
     * [[Custom Serialization]] - Describes how to create custom serializer to support own serialization logic.
@@ -78,23 +79,23 @@ MessagePack for CLI does **NOT** support cyclic references. This is differ from 
 
 #### Leap Seconds
 
-Many environments do not consider leap seconds. Therefore, in terms of interoperability, you SHOULD NOT expect that the destination handles it, especially using epoc time as a serialization format (it is the default behavior). If you have to handle leap seconds, you can use ISO-XXX formatted date-time strings, but remember the destination might not be able to interpret it.
+Many environments do not consider leap seconds. Therefore, in terms of interoperability, you SHOULD NOT expect that the destination handles it, especially using epoch time as a serialization format (it is the default behavior). If you have to handle leap seconds, you can use ISO-XXX formatted date-time strings, but remember the destination might not be able to interpret it.
 
 #### Big Array/Map
 
-By design, collections of CLI implementation can have their items up to Int32.MaxValue (about 2 billions), but the MessagePack specification says that Array32 or Map32 may contain up to UInt32.MaxValue (about 4 billions). Currently, MessagePack for CLI does not suppot such big collection. Note that many implementation, including Java, also do not support them.
+By design, collections of CLI implementation can have their items up to Int32.MaxValue (about 2 billions), but the MessagePack specification says that Array32 or Map32 may contain up to UInt32.MaxValue (about 4 billions). Currently, MessagePack for CLI does not support such big collection. Note that many implementation, including Java, also do not support them.
 
 ### APIs
 
 #### NUnit assertion
 
-NUnit sometimes reports assertion error for comparing MessagePackObject and compatible type. This is because NUnit does not handle implicit type conversion on the asserion logic. You can avoid it with direct invokation to the MessagePackObject.Equals().
+NUnit sometimes reports assertion error for comparing MessagePackObject and compatible type. This is because NUnit does not handle implicit type conversion on the assertion logic. You can avoid it with direct invocation to the MessagePackObject.Equals().
 
-### Enviroment
+### Environment
 
 #### The Runtime Version
 
-There are unsuppored version of runtime, because of developping work around cost.
+There are unsupported version of runtime, because of developing work around cost.
 
 * __CLR:__ CLR v2.0 is not supported yet. It means that .NET Framework 2.0, 3.0, 3.5 is not supported yet. If you think it is critical, please contact me. Note that CLR v1.x should never supported.
 * __Silverlight:__ V2 and v3 is not supported.
@@ -106,7 +107,7 @@ There are unsuppored version of runtime, because of developping work around cost
 * _Q._ Is there `DynamicObject` version of message pack object?
     * _A._ No. I think it is not very useful. But if you want to it, please tell me your opinion.
 
-* _Q._ Are there 'template' like Java binding ?
+* _Q._ Are there 'template' like Java binding?
     * _A._ No. CLI generics feature works fine. But if you want to it, please tell me your opinion.
 
 

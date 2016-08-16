@@ -11,7 +11,7 @@ More strictly speaking, there are following requirements for target type.
 * All members (fields and/or properties) are public and are not read only. Note that there are exceptions for collection type member. See following section.
 * All fields in the type follows above 2 rules.
 
-Note that you can serialize/deserialize any types even if they are not met to above requirements with your own [custom serializer](./CustomSerialization.md).
+Note that you can serialize/deserialize any types even if they are not met to above requirements with your own [custom serializer](./Custom-serialization).
 
 ## Serialization Rule Details
 

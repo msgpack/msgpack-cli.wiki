@@ -85,7 +85,7 @@ class MessageType1 : DynamicMessage
 {
     public const int TypeCode = 1;
     public int Value1 { get; set; }
-    public stirng Value2 { get; set; }
+    public string Value2 { get; set; }
 
     public MessageType1() : base( TypeCode ) {}
 

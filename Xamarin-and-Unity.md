@@ -113,7 +113,30 @@ mpu.exe -s -n MyProduct.MsgPackSerializers -o /path-to-asset-root/MsgPackSeriali
 
 *When you import MsgPack as source code style instead of dll (assembly) style, you also specify `--internal` option for the `mpu.exe`.*
 
-## Limitations of Xamarin
+## Avoid AOT error
+
+Some time, the Mono runtime throws `ExecutionEngineException` which says that the runtime must do JIT in prohibited platform (i.e. iOS).
+The exception caused by following reasons:
+
+* Dynamic code generation were attempted.
+  * MessagePack for CLI avoids this error by publishing spectial package for iOS and Unity. You face this issue when you build on assemblies and use files for .NET Standard.
+* The AOT compiler had not generated native code for (some) generic code.
+  * This type of error should be resolved via work-around pathes in the MessagePack for CLI code.
+* Reflection API attempted to load types or members which had not been known in compilation time and the runtime did not have native code for them.
+  * Essentially, you can avoid this error with XML manifest for "Unity"(T.B.D.) or "Xamarin"(T.B.D.). However, in the practical world, sometimes manifest based approach fails, or it is simply difficult and hard to describe all types and members. So, we provides support APIs.
+
+To solve AOT based error, you must use pre-generated serializers deseribed above, or must write manifest for your platform and call following support method.  
+It is recommended to use pre-generation because it is more testable and stable because the pre-generated serializers are just normal classes from Mono runtime perspective.  
+However, in many cases, you want to use MessagePack for CLI without `mpu` because it takes more time to use serializers.
+
+AOT errors may be resoved via `MessagePackSerializer.PrepareType<T>()`, `MessagePackSerializer.PrepareCollectionType<TItem>()`, and `MessagePackSerializer.PrepareDictionaryType<TKey, TValue>()` respectively. For collection (`IEnumerable<T>` types except `String`) type, you must call `MessagePackSerializer.PrepareCollectionType<TItem>()` with `TItem` which is **item** type of the collection. For dictionary type, you must call `MessagePackSerializer.PrepareDictionaryType<TKey, TValue>()` with its key type (`TKey`) and value type (`TValue`). For other types, you must use `MessagePackSerializer.PrepareType<T>()`. Note that when you use own collection type or dictionary type, you need to `MessagePackSerializer.PrepareType<T>()` for your collection type in addition to `MessagePackSerializer.PrepareCollectionType<TItem>()` or `MessagePackSerializer.PrepareDictionaryType<TKey, TValue>()`.  
+These methods dry run MessagePack for CLI's internal methods to force AOT compilation of the Mono compiler, so they should solve AOT error. If you call these method for non-AOT builds, they do no operations.
+
+## Limitations
+
+They are some known limitations related to AOT runtime. These limitations may be solved in recent implementations or will be solved in future. It is welcome to add or remove entries!
+
+### Limitations of Xamarin
 
 * Recent Xamarin runtime works well for generics even if they use value type.
 * Linker still tend to cause runtime error, so it is not recommended to use linker. But you can tweak hard to annotate with custom attributes of Xamarin. See Xamarin documents/blogs for details.
@@ -121,7 +144,7 @@ mpu.exe -s -n MyProduct.MsgPackSerializers -o /path-to-asset-root/MsgPackSeriali
 * Xamarin iOS does not support dynamic code generation due to iOS limitation, so MessagePack for CLI uses reflection based implementation, they are slower than code generation implementation. You can pre-generate serializers with `SerializerGenerator` API (or you can do via `mpu.exe` command line tool too) to avoid this limitation.
 * Some 'dry-run' might be required for the AOT to tell that some types/members are required in runtime. See test/MsgPack.UnitTest.Xamarin.iOS/Main.cs for example.
 
-## Limitations of Unity
+### Limitations of Unity
 
 * ALL limitations for Xamarin are also applied to Unity.
 * Unity has additional limitation related to generics, so best option is avoiding generics as possible. MessagePack for CLI 0.6 has many workarounds for them, but issues may exist yet.
@@ -132,3 +155,4 @@ mpu.exe -s -n MyProduct.MsgPackSerializers -o /path-to-asset-root/MsgPackSeriali
     * You can use the build for "full" subset, it is unity3d-full/MsgPack.dll.
 * Stripping is not supported.
 * IL2CPP supporting is in progress... Please help us via reporting issues and submitting pull-requests.
+

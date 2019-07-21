@@ -1,3 +1,5 @@
+# Xamarin and Unity
+
 As of MesseagePack for CLI 0.5, Xamarin and Unity (including Android and iOS) are supported.
 
 This wiki page describe how to use MessagePack for CLI in their environment with some restrictions.
@@ -65,13 +67,13 @@ As you imagine, you can embed above code in MSBuild pipeline or custom build act
 You must setup serialization context to use generated serializers as following:
 
 1. (Optional) Create custom `SerializationContext` and store it as you like.
-1. Register serializer instances with `SerializationContext.RegisterSerializer` repeatedly. Target serialization context is custom context created above or default context via `SerializationContext.Default`. Note that you must register all serializers for object tree except some primitives or FCL(BCL) types.
+2. Register serializer instances with `SerializationContext.RegisterSerializer` repeatedly. Target serialization context is custom context created above or default context via `SerializationContext.Default`. Note that you must register all serializers for object tree except some primitives or FCL(BCL) types.
 
 ## How to Use in Unity3D using DLL(Recommended)
 
 1. Download latest zip file from "github release page"(https://github.com/msgpack/msgpack-cli/releases).
-1. Unzip *.zip file and goto bin/Unity3D.Full or bin/Unity3D and find MsgPack.dll file. Note that some tool (including archiver utility in MacOS X) cannot handle Windows style subdirectory correctly, so if you get invalid file which contains back solidous in the name, please try unzipping from terminal (e.g. `unzip`).
-1. Import the MsgPack.dll to your asset library.
+2. Unzip *.zip file and goto bin/Unity3D.Full or bin/Unity3D and find MsgPack.dll file. Note that some tool (including archiver utility in MacOS X) cannot handle Windows style subdirectory correctly, so if you get invalid file which contains back solidous in the name, please try unzipping from terminal (e.g. `unzip`).
+3. Import the MsgPack.dll to your asset library.
 
 ## How to Use in Unity3D using Source
 
@@ -80,20 +82,23 @@ If you don't like DLL style asset, you can import MessagePack for CLI source cod
 ### Preparation
 
 1. If you have not been have Unity project, create it.
-1. Remember the root directory of the Assets directory.
-1. Check out source tree.
+2. Remember the root directory of the Assets directory.
+3. Check out source tree.
 
-### Import Core Library 
+### Import Core Library
 
 1. Open command prompt or terminal on tools/mpu/bin.
-1. Run following command to copy source tree for Unity asset:
+2. Run following command to copy source tree for Unity asset:
+
 ```cmd
 mpu.exe -l -o <OUTPUT_DIR>
 ```
+
 ```shell
 mono mpu.exe -l -o <OUTPUT_DIR>
 ```
-1. Import generated source tree to your Assets library.
+
+3. Import generated source tree to your Assets library.
 
 If you want to build "unity3d-full" source code, you must define `MSGPACK_UNITY_FULL` compilation constant in project settings.
 
@@ -102,12 +107,14 @@ If you want to build "unity3d-full" source code, you must define `MSGPACK_UNITY_
 Run following command line to generate serializer source code. Note that you can specify `--include` and `--exclude` options to filter target types with regular expression toward their type full name (e.g. "System.DateTime").
 
 * If you built target types as assembly, you can use following:
-```
+
+```cmd
 mpu.exe -s -a -n MyProduct.MsgPackSerializers -o /path-to-asset-root/MsgPackSerializers /path/to/assembly.dll
 ```
 
 * Or (normal case) you can use following:
-```
+
+```cmd
 mpu.exe -s -n MyProduct.MsgPackSerializers -o /path-to-asset-root/MsgPackSerializers /path/to/sources/Some1.cs /path/to/sources/Some2.cs ...
 ```
 
@@ -151,8 +158,6 @@ They are some known limitations related to AOT runtime. These limitations may be
 ** As of 0.6.5, you can use `MessagePackSerializer.PrepareType<T>()` for value types. It should solve `ExecutionEngineException` related to `SerializationContext.GetSerializer<T>(object)` or `BoxingGenericEqualityComparer` issues of `Dictionary<TKey, TValue>`.
 * Some generics (such as `IEnumerable<int>`) causes `ExecutionEngineException`. It is limitations of Unity (for iOS). Consider using boxing. As of 0.6.0, MessagePack for CLI uses boxing and reflections heavily for Unity build to avoid this problem.
 * Nested value type generics like `KeyValuePair<string, DateTimeOffset>` are not supported. To enable them, you must register custom serializer. See test/MsgPack.UnitTest.Unity3D/Serialization/AotWorkarounds.cs for example.
-* You can use "corlib only" subset. You must use unity3d\MsgPack.dll in the distributed .zip file. Note that the build cannot refer `System.dll` and `System.Core.dll`, so some built-in serializers for FCL collections are disabled.
-    * You can use the build for "full" subset, it is unity3d-full/MsgPack.dll.
+* You can use "corlib only" subset. You must use unity3d\MsgPack.dll in the distributed .zip file. Note that the build cannot refer `System.dll` and `System.Core.dll`, so some built-in serializers for FCL collections are disabled.* You can use the build for "full" subset, it is unity3d-full/MsgPack.dll.
 * Stripping is not supported.
 * IL2CPP supporting is in progress... Please help us via reporting issues and submitting pull-requests.
-

@@ -30,7 +30,7 @@ There are three options for what the nil implies.
 
 ### DataContract Interoperability
 
-As mentioned above, you can use `DataContractAttribute` to specify MessagePack serialization. It may be usuful when you expose entities as Web Services on the same time, for example.
+As mentioned above, you can use `DataContractAttribute` to specify MessagePack serialization. It may be useful when you expose entities as Web Services on the same time, for example.
 
 ### Without Any Attributes
 

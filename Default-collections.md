@@ -29,7 +29,10 @@ Serializer library, namely `SerializationContext` recognizes default abstract co
 <tr><td>`System.Collections.ICollection`</td><td>`System.Collections.List&lt;MsgPack.MessagePackObject&gt;`</td><td>&nbsp;</td></tr>
 <tr><td>`System.Collections.IList`</td><td>`System.Collections.List&lt;MsgPack.MessagePackObject&gt;`</td><td>&nbsp;</td></tr>
 <tr><td>`System.Collections.IDictionary`</td><td>`MsgPack.MessagePackObjectDictionary`</td><td>&nbsp;</td></tr>
-<tr><td>`System.Collections.Generic.ISet&lt;T&gt;`</td><td>`System.Collections.Generic.HashSet&lt;T&gt;`</td><td>.NET 4.0 and Mono only.</td></tr>
+<tr><td>`System.Collections.Generic.ISet&lt;T&gt;`</td><td>`System.Collections.Generic.HashSet&lt;T&gt;`</td><td>.NET 4.0 and greater.</td></tr>
+<tr><td>`System.Collections.Generic.IReadOnlyCollection&lt;T&gt;`</td><td>`System.Collections.Generic.List&lt;T&gt;`</td><td>.NET 4.5 and greater</td></tr>
+<tr><td>`System.Collections.Generic.IReadOnlyList&lt;T&gt;`</td><td>`System.Collections.Generic.List&lt;T&gt;`</td><td>.NET 4.5 and greater</td></tr>
+<tr><td>`System.Collections.Generic.IReadOnlyDictionary&lt;TKey,TValue&gt;`</td><td>`System.Collections.Generic.Dictionary&lt;TKey,TValue&gt;`</td><td>.NET 4.5 and greater</td></tr>
 </tbody>
 </table>
 
